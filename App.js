@@ -1,20 +1,85 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+// useState é uma ferramenta que cria memorias
+// quando o valor muda, a tela atualiza
+// automaticamente
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+import React, {useState} from "react";
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+//view -> é como uma caixa que organiza os elementos
+// text -> é o unico jeito de mostrar texto na tela
+// touchbleOpacity -> botao que podemos personalizar
+// stylesheet -> onde criamos os estilos (css sem js)
+//animated -> permite criar animacoes suaves
+// easing -> controla o ritmo das animacoes
+ import {View,
+  text,
+  touchbleOpacity,
+  StyleSheet,
+  Animated,
+  Easing,
+ } from 'react-native';
+
+ // banco de perguntas
+ // uma lista de (array) de objeto
+ // cada objeto é uma pergunta com suas opçoes de respostas e a resposta correta
+const PERGUNTAS = [
+   {
+    pergunta: 'Qual empresa criou o React?',
+    opcoes: ['Google', 'Meta', 'Microsoft', 'Apple'],
+    correta: 'Meta',
+    emoji: '⚛️',
   },
-});
+  {
+    pergunta: 'Qual linguagem o React Native usa?',
+    opcoes: ['Python', 'Java', 'JavaScript', 'PHP'],
+    correta: 'JavaScript',
+    emoji: '💛',
+  },
+  {
+    pergunta: 'Qual hook usamos para criar estado?',
+    opcoes: ['useEffect', 'useState', 'useRouter', 'useHtml'],
+    correta: 'useState',
+    emoji: '🪝',
+  },
+  {
+    pergunta: 'O que JSX significa?',
+    opcoes: ['Java Style Extension', 'JavaScript XML', 'JSON Syntax eXtra', 'Just Some eXample'],
+    correta: 'JavaScript XML',
+    emoji: '🏷️',
+  },
+  {
+    pergunta: 'Como chamamos as "caixinhas de memória" do React?',
+    opcoes: ['Props', 'Hooks', 'Estado (State)', 'Componentes'],
+    correta: 'Estado (State)',
+    emoji: '🧠',
+  },
+  {
+    pergunta: 'O que é um componente no React?',
+    opcoes: ['Um banco de dados', 'Um pedaço reutilizável da tela', 'Um servidor', 'Um arquivo CSS'],
+    correta: 'Um pedaço reutilizável da tela',
+    emoji: '🧩',
+  },
+  {
+    pergunta: 'Como passamos informações para um componente filho?',
+    opcoes: ['useState', 'Props', 'StyleSheet', 'import'],
+    correta: 'Props',
+    emoji: '📦',
+  },
+  {
+    pergunta: 'Qual hook executa algo quando a tela carrega?',
+    opcoes: ['useState', 'useRef', 'useEffect', 'useContext'],
+    correta: 'useEffect',
+    emoji: '⚡',
+  },
+  {
+    pergunta: 'O que o .map() faz em um array?',
+    opcoes: ['Apaga os itens', 'Encontra um item', 'Percorre e transforma cada item', 'Ordena a lista'],
+    correta: 'Percorre e transforma cada item',
+    emoji: '🔄',
+  },
+  {
+    pergunta: 'No React Native, qual componente usamos para mostrar texto?',
+    opcoes: ['Label', 'p', 'Text', 'span'],
+    correta: 'Text',
+    emoji: '✍️',
+  },
+];
